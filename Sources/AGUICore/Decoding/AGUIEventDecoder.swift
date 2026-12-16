@@ -86,8 +86,8 @@ import Foundation
 ///
 /// `AGUIEventDecoder` maintains mutable state for the THINKING→REASONING backward-compat
 /// remap (tracking IDs across event sequences). It must be used **serially** — one
-/// `decode(_:)` call at a time. Create one decoder per agent run; do not share a decoder
-/// across concurrent tasks. SSE streams guarantee serial delivery, so this is satisfied
+/// `decode(_:)` call at a time. Use a separate decoder for each agent run
+/// and each concurrent task. SSE streams guarantee serial delivery, so this is satisfied
 /// automatically when decoding streamed events.
 ///
 /// - SeeAlso: `AGUIEvent`, `EventType`, `EventDecodingError`, `UnknownEvent`
